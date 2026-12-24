@@ -12,31 +12,47 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#001534">
 <title>Game Night Guild — Interactive Trivia & Game Night Events</title>
 <meta name="description" content="High-energy, Game Show-style trivia and game nights for bars, pubs, HOA communities, assisted living, and corporate events across the Triangle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/gng-logo.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 64 64"><path d="M32 6l7.6 16.4 17.9 2.2-13.2 12.3 3.4 17.7L32 45.8l-15.7 8.8 3.4-17.7L6.5 24.6l17.9-2.2z" fill="#ffc61a" stroke="#ffc61a" stroke-width="5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mug" viewBox="0 0 64 64"><path d="M42 28h5a8 8 0 0 1 8 8v6a8 8 0 0 1-8 8h-5" fill="none" stroke="#fff8e7" stroke-width="5"/><rect x="11" y="20" width="33" height="39" rx="6" fill="#ffc61a"/><path d="M21 34v16M33 34v16" stroke="#001534" stroke-width="4" stroke-linecap="round"/><path d="M11 27a9 9 0 0 1 3-17 13 13 0 0 1 24-1 9 9 0 0 1 6 18z" fill="#fff8e7"/></symbol>
+  <symbol id="i-barrel" viewBox="0 0 64 64"><path d="M17 6h30q9 26 0 52H17q-9-26 0-52z" fill="#1fb4dd"/><path d="M13 19h38M13 45h38" stroke="#001534" stroke-width="5"/><circle cx="32" cy="32" r="6.5" fill="#ffc61a"/></symbol>
+  <symbol id="i-homes" viewBox="0 0 64 64"><path d="M4 36l15-15 15 15v21H4z" fill="#1fb4dd" stroke="#1fb4dd" stroke-width="4" stroke-linejoin="round"/><path d="M26 27l17-18 17 18v30H26z" fill="#ffc61a" stroke="#ffc61a" stroke-width="4" stroke-linejoin="round"/><path d="M37 58V42a6 6 0 0 1 12 0v16zM11 40h8v8h-8z" fill="#001534"/></symbol>
+  <symbol id="i-office" viewBox="0 0 64 64"><rect x="13" y="5" width="38" height="54" rx="5" fill="#fff8e7"/><path d="M21 14h8v8h-8zM35 14h8v8h-8zM21 28h8v8h-8zM35 28h8v8h-8z" fill="#0494bc"/><path d="M26 59V44h12v15z" fill="#001534"/></symbol>
+  <symbol id="i-people" viewBox="0 0 64 64"><circle cx="19" cy="28" r="9" fill="#1fb4dd"/><path d="M3 59V54a14 14 0 0 1 14-14h4a14 14 0 0 1 14 14v5z" fill="#1fb4dd"/><circle cx="45" cy="28" r="9" fill="#ffc61a"/><path d="M31 59V54a14 14 0 0 1 14-14 14 14 0 0 1 16 14v5z" fill="#ffc61a"/><path d="M32 18l-6.5-6.300a4.200 4.200 0 0 1 6.500-5.200 4.200 4.200 0 0 1 6.500 5.200z" fill="#fff8e7"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 64 64"><rect x="4" y="9" width="56" height="38" rx="6" fill="#1fb4dd"/><rect x="10" y="15" width="44" height="26" rx="2" fill="#001534"/><path d="M20 57h24M32 47v10" stroke="#1fb4dd" stroke-width="5" stroke-linecap="round"/><path d="M17 35v-6M27 35V21M37 35V25M47 35v-4" stroke="#ffc61a" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 64 64"><path d="M29 27l9 9L14 59q-4 2-7-1t-1-7z" fill="#ffc61a"/><circle cx="42" cy="22" r="17" fill="#fff8e7"/><path d="M28 14l22 22M36 7l21 21" stroke="#0494bc" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 64 64"><rect x="12" y="4" width="40" height="56" rx="7" fill="#1fb4dd"/><circle cx="32" cy="18" r="6" fill="#001534"/><circle cx="32" cy="41" r="13" fill="#001534"/><circle cx="32" cy="41" r="5.500" fill="#ffc61a"/></symbol>
+  <symbol id="i-target" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff8e7"/><circle cx="32" cy="32" r="20" fill="#0494bc"/><circle cx="32" cy="32" r="12" fill="#fff8e7"/><circle cx="32" cy="32" r="5.500" fill="#ffc61a"/></symbol>
+</svg>
+
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
     <a href="#" class="nav-logo">
-      <img src="images/gng-logo.png" alt="Game Night Guild">
+      <img src="images/gng-logo.png" alt="Game Night Guild" width="850" height="833">
       <span>Game Night Guild</span>
     </a>
+    <a href="#contact" class="nav-book">Book an Event</a>
     <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     <div class="nav-links" id="nav-links">
       <a href="#how">How It Works</a>
       <a href="#venues">Who We Serve</a>
-      <a href="https://games.gamenightguild.net/" target="_blank">Our Games</a>
       <a href="#features">What We Bring</a>
       <a href="#about">About</a>
       <a href="https://store.hoebtech.com/?brand=gng" target="_blank" rel="noopener">Shop</a>
+      <a href="https://games.gamenightguild.net/" target="_blank" class="nav-games">Our Games</a>
       <a href="#contact" class="nav-cta">Book an Event</a>
       <a href="https://www.facebook.com/GameNightGuild" target="_blank" rel="noopener" class="social-link" aria-label="Follow us on Facebook">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.58v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.43-4.94 8.43-9.94Z"/></svg>
@@ -46,70 +62,59 @@
   </div>
 </nav>
 
+<main>
+
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-bg"></div>
-  <div class="sparkle sparkle-1"></div>
-  <div class="sparkle sparkle-2"></div>
-  <div class="sparkle sparkle-3"></div>
-  <div class="sparkle sparkle-4"></div>
-  <div class="sparkle sparkle-5"></div>
-  <div class="sparkle sparkle-6"></div>
-  <div class="sparkle sparkle-7"></div>
-  <div class="sparkle sparkle-8"></div>
-
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hero-content">
     <div class="hero-text">
       <h1>
         <span class="line">Your Crowd.</span>
-        <span class="line">Our <span class="purple-grad">Games.</span></span>
-        <span class="line">One <span class="gold-grad">Epic Night.</span></span>
+        <span class="line">Our Games.</span>
+        <span class="line hl">One Epic Night.</span>
       </h1>
       <p class="hero-sub">Interactive, game show inspired game nights powered by custom tech. We bring the energy, the software, and the show — you bring the crowd.</p>
       <div class="hero-btns">
-        <a href="#contact" class="btn btn-primary btn-arrow">Book Your Event</a>
-        <a href="https://games.gamenightguild.net/" target="_blank" class="btn btn-outline">Our Games</a>
+        <a href="#contact" class="btn btn-book">Book Your Event</a>
+        <a href="https://games.gamenightguild.net/" target="_blank" class="btn btn-games">Our Games</a>
       </div>
     </div>
 
     <div class="hero-visual">
-      <div class="hero-logo-container">
-        <div class="hero-glow"></div>
-        <div class="star star-1">★</div>
-        <div class="star star-2">★</div>
-        <div class="star star-3">✦</div>
-        <img src="images/gng-logo.png" alt="Game Night Guild logo">
+      <div class="marquee">
+        <svg class="bulbs" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <rect class="bulbs-a" x="13" y="13" width="374" height="374" rx="34" pathLength="56"/>
+          <rect class="bulbs-b" x="13" y="13" width="374" height="374" rx="34" pathLength="56"/>
+        </svg>
+        <img src="images/gng-logo.png" alt="Game Night Guild logo" width="850" height="833">
       </div>
     </div>
   </div>
+  <div class="crowd" aria-hidden="true"></div>
 </section>
-
-<div class="divider"></div>
 
 <!-- HOW IT WORKS -->
 <section class="how" id="how">
   <div class="container">
     <div class="section-head reveal">
-      <span class="label label-purple">How It Works</span>
-      <h2>Three Steps to an <span class="grad-purple">Unforgettable Night</span></h2>
+      <span class="label">How It Works</span>
+      <h2>Three Steps to an <span class="hl">Unforgettable Night</span></h2>
       <p>We handle everything — the tech, the hosting, the energy. All you need is a venue and people ready to have a blast.</p>
     </div>
     <div class="how-steps">
       <div class="step reveal rd1">
         <div class="step-num">1</div>
-        <div class="step-icon">📞</div>
         <h3>Book Your Date</h3>
         <p>Pick a date, tell us about your venue and crowd. We'll customize the experience for your space — whether it's a packed bar or a community clubhouse.</p>
       </div>
       <div class="step reveal rd2">
         <div class="step-num">2</div>
-        <div class="step-icon">🎮</div>
         <h3>We Set Up & Run Everything</h3>
         <p>Our crew arrives with everything — screens, sound, and our proprietary game software. We host the entire show from start to finish. You just watch the magic happen.</p>
       </div>
       <div class="step reveal rd3">
         <div class="step-num">3</div>
-        <div class="step-icon">🏆</div>
         <h3>The Crowd Goes Wild</h3>
         <p>Teams compete in high-energy trivia and Game Show–style rounds. Laughs, trash talk, and unforgettable moments. Your regulars will be asking when we're coming back.</p>
       </div>
@@ -117,40 +122,37 @@
   </div>
 </section>
 
-<div class="divider"></div>
-
 <!-- WHO WE SERVE -->
 <section class="venues" id="venues">
-  <div class="venues-bg"></div>
   <div class="container">
-    <div class="section-head reveal" style="position:relative;z-index:1">
-      <span class="label label-cyan">Who We Serve</span>
-      <h2>Game Night for <span class="grad-cyan">Every Venue</span></h2>
+    <div class="section-head reveal">
+      <span class="label">Who We Serve</span>
+      <h2>Game Night for <span class="hl">Every Venue</span></h2>
       <p>From rowdy pubs to retirement communities — our games scale to any crowd and any setting. We've built the tech to adapt.</p>
     </div>
     <div class="venues-grid">
       <div class="venue reveal rd1">
-        <div class="venue-icon">🍺</div>
+        <svg class="venue-icon" aria-hidden="true" focusable="false"><use href="#i-mug"/></svg>
         <h3>Bars &amp; Pubs</h3>
         <p>Drive foot traffic on slow nights. Turn Tuesday into the most popular night of the week with recurring game nights.</p>
       </div>
       <div class="venue reveal rd2">
-        <div class="venue-icon">🍻</div>
+        <svg class="venue-icon" aria-hidden="true" focusable="false"><use href="#i-barrel"/></svg>
         <h3>Breweries &amp; Taprooms</h3>
         <p>Give your taproom an experience worth coming back for. Great beer plus great games equals loyal customers.</p>
       </div>
       <div class="venue reveal rd3">
-        <div class="venue-icon">🏘️</div>
+        <svg class="venue-icon" aria-hidden="true" focusable="false"><use href="#i-homes"/></svg>
         <h3>HOA Communities</h3>
         <p>Bring neighbors together with family-friendly game nights at your clubhouse. Perfect for community events and socials.</p>
       </div>
       <div class="venue reveal rd4">
-        <div class="venue-icon">🏢</div>
+        <svg class="venue-icon" aria-hidden="true" focusable="false"><use href="#i-office"/></svg>
         <h3>Corporate Events</h3>
         <p>Team building that people actually enjoy. Break the ice, build connections, and skip the trust falls.</p>
       </div>
       <div class="venue reveal rd5">
-        <div class="venue-icon">🤝</div>
+        <svg class="venue-icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg>
         <h3>Assisted Living</h3>
         <p>Engaging, accessible entertainment for residents. We adjust the format and pacing to keep everyone involved and having fun.</p>
       </div>
@@ -158,97 +160,153 @@
   </div>
 </section>
 
-<div class="divider"></div>
-
 <!-- WHAT WE BRING -->
 <section class="features" id="features">
   <div class="container">
     <div class="features-content">
+      <div class="features-intro reveal">
+        <span class="label">What We Bring</span>
+        <h2>Not Just Trivia. <span class="hl">A Full Production.</span></h2>
+        <svg class="rig" viewBox="0 0 560 380" aria-hidden="true" focusable="false">
+          <path d="M150 0L20 330h200zM410 0l-70 330h200z" fill="#451476" opacity=".55"/>
+          <path d="M10 304h540l-22 56H32z" fill="#451476"/><path d="M10 304h540v10H10z" fill="#8e2db8"/>
+          <g transform="translate(14 118)"><rect width="92" height="186" rx="12" fill="#0494bc"/><circle cx="46" cy="42" r="19" fill="#001534"/><circle cx="46" cy="42" r="7" fill="#1fb4dd"/><circle cx="46" cy="122" r="34" fill="#001534"/><circle cx="46" cy="122" r="13" fill="#1fb4dd"/></g><g transform="translate(454 118)"><rect width="92" height="186" rx="12" fill="#0494bc"/><circle cx="46" cy="42" r="19" fill="#001534"/><circle cx="46" cy="42" r="7" fill="#1fb4dd"/><circle cx="46" cy="122" r="34" fill="#001534"/><circle cx="46" cy="122" r="13" fill="#1fb4dd"/></g>
+          <rect x="160" y="26" width="240" height="248" rx="22" fill="#451476"/><rect x="172" y="38" width="216" height="224" rx="14" fill="#001534" stroke="#1fb4dd" stroke-width="7"/>
+          <path d="M200 274h160v30H200z" fill="#8e2db8"/>
+          <svg x="236" y="52" width="88" height="88"><use href="#i-star"/></svg>
+          <g fill="#8e2db8"><rect x="205" y="154" width="44" height="34" rx="7"/><rect x="259" y="154" width="44" height="34" rx="7"/><rect x="313" y="154" width="44" height="34" rx="7"/><rect x="205" y="198" width="44" height="34" rx="7"/><rect x="259" y="198" width="44" height="34" rx="7"/><rect x="313" y="198" width="44" height="34" rx="7"/></g>
+          <path d="M427 340V196" stroke="#ffc61a" stroke-width="8" stroke-linecap="round"/><path d="M403 342h48" stroke="#ffc61a" stroke-width="10" stroke-linecap="round"/><rect x="413" y="150" width="28" height="52" rx="14" fill="#fff8e7"/><path d="M413 170h28M413 181h28" stroke="#0494bc" stroke-width="4"/>
+        </svg>
+      </div>
       <div class="reveal">
-        <span class="label label-gold">What We Bring</span>
-        <h2 style="font-family:var(--font-d);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.12;color:var(--pure);margin-bottom:2rem">Not Just Trivia. <span class="grad-gold">A Full Production.</span></h2>
         <div class="features-list">
           <div class="feat">
-            <div class="feat-icon">💻</div>
+            <svg class="feat-icon" aria-hidden="true" focusable="false"><use href="#i-screen"/></svg>
             <div>
-              <h4>Proprietary Game Software</h4>
+              <h3>Proprietary Game Software</h3>
               <p>Our games run on custom-built tech — not some off-the-shelf quiz app. Seamless scoring, live leaderboards, and a polished experience every time.</p>
             </div>
           </div>
           <div class="feat">
-            <div class="feat-icon">🎙️</div>
+            <svg class="feat-icon" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg>
             <div>
-              <h4>Hosted Experience</h4>
+              <h3>Hosted Experience</h3>
               <p>Every game night comes with a host who runs the show and keeps the fun moving. No experience needed from your end.</p>
             </div>
           </div>
           <div class="feat">
-            <div class="feat-icon">📺</div>
+            <svg class="feat-icon" aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg>
             <div>
-              <h4>Full AV Setup</h4>
+              <h3>Full AV Setup</h3>
               <p>Screens, sound, and everything in between. We bring the gear or work with what you've got — either way, it looks and sounds pro.</p>
             </div>
           </div>
           <div class="feat">
-            <div class="feat-icon">🎯</div>
+            <svg class="feat-icon" aria-hidden="true" focusable="false"><use href="#i-target"/></svg>
             <div>
-              <h4>Customized for Your Crowd</h4>
+              <h3>Customized for Your Crowd</h3>
               <p>Corporate team builders hit different than bar trivia. We tailor every event to your audience, venue size, and vibe.</p>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="features-visual reveal">
-        <img src="images/gng-logo.png" alt="Game Night Guild">
-        <div class="features-cta">
-          <p>Ready to pack your venue?</p>
-          <a href="#contact" class="btn btn-gold btn-arrow">Get a Quote</a>
-          <a href="https://games.gamenightguild.net/" target="_blank" class="btn btn-cyan btn-arrow">Our Games</a>
-        </div>
+    </div>
+    <div class="features-cta reveal">
+      <img src="images/gng-logo.png" alt="Game Night Guild" width="850" height="833" loading="lazy">
+      <p>Ready to pack your venue?</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-book">Get a Quote</a>
+        <a href="https://games.gamenightguild.net/" target="_blank" class="btn btn-games">Our Games</a>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- MERCH BANNER -->
-<section class="merch-banner">
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
   <div class="container">
-    <a href="https://store.hoebtech.com/?brand=gng" target="_blank" rel="noopener" class="merch-card reveal">
-      <div class="merch-text">
-        <span class="merch-badge">🛍️ NEW</span>
+    <div class="section-head reveal">
+      <span class="label">What People Are Saying</span>
+      <h2>Don't Just Take <span class="hl">Our Word For It</span></h2>
+      <p>Real venues, real events, real reactions. Here's what hosts say after a Game Night Guild show.</p>
+    </div>
+
+    <div class="testimonial-grid">
+
+      <!-- Card 1 — Gillian / Amberly Master POA -->
+      <figure class="testimonial reveal rd1">
+        <svg class="t-star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
+        <blockquote class="t-body">
+          Game Night Guild ran our game show event this past Saturday. Eric and the staff were punctual, friendly and efficient. They arrived with all the necessary equipment, including pens and paper for the contestants. The questions, the timing of the Q&amp;A, and the eight rounds were perfect for a multigenerational event. The staff was also great about explaining the game rules and process to individuals and teams. We will definitely have them back!!
+        </blockquote>
+        <figcaption class="t-author">
+          <div class="t-avatar" aria-hidden="true">G</div>
+          <div class="t-author-info">
+            <div class="t-name">Gillian</div>
+            <div class="t-role">Event Coordinator, Amberly Master Property Owners Association</div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- Card 2 — Brooke / Cary Pub -->
+      <figure class="testimonial reveal rd2">
+        <svg class="t-star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
+        <blockquote class="t-body">
+          Eric is very professional. Always shows up &amp; always on time. Very creative &amp; smart &amp; very energetic. The regulars love him. Never the same &mdash; he always makes it a point to switch it up.
+        </blockquote>
+        <figcaption class="t-author">
+          <div class="t-avatar" aria-hidden="true">B</div>
+          <div class="t-author-info">
+            <div class="t-name">Brooke</div>
+            <div class="t-role">Bar Manager, Cary Pub</div>
+          </div>
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-card reveal">
+      <h2>Ready to Make Your Venue <span class="hl">the Place to Be</span>?</h2>
+      <p>Whether it's a one-time event or a weekly recurring game night, we'll bring the show. Your crowd handles the rest.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-dark">Book an Event</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCH + ARCADE -->
+<section class="promos">
+  <div class="container promos-grid">
+    <a href="https://store.hoebtech.com/?brand=gng" target="_blank" rel="noopener" class="ticket ticket-shop reveal rd1">
+      <div class="ticket-text">
+        <span class="ticket-badge">NEW</span>
         <p><strong>Game Night Guild merch is here.</strong> Tees, hoodies &amp; more — rep the Guild.</p>
       </div>
-      <span class="merch-btn">Visit the Shop →</span>
+      <span class="ticket-stub">Visit the Shop →</span>
     </a>
-  </div>
-</section>
-
-<!-- ARCADE BANNER -->
-<section class="merch-banner">
-  <div class="container">
-    <a href="https://scorched-horizons-classic.onrender.com" target="_blank" rel="noopener noreferrer" class="merch-card reveal" data-arcade="homepage_strip">
-      <div class="merch-text">
-        <span class="merch-badge">🎮 FREE</span>
+    <a href="https://scorched-horizons-classic.onrender.com" target="_blank" rel="noopener noreferrer" class="ticket ticket-arcade reveal rd2" data-arcade="homepage_strip">
+      <div class="ticket-text">
+        <span class="ticket-badge">FREE</span>
         <p><strong>Feeling old school?</strong> We ported a browser artillery game. Free, no signup, plays on your phone.</p>
       </div>
-      <span class="merch-btn">Play Scorched Horizons →</span>
+      <span class="ticket-stub">Play Scorched Horizons →</span>
     </a>
   </div>
 </section>
-
-<div class="divider"></div>
 
 <!-- ABOUT -->
 <section class="about" id="about">
-  <div class="about-bg"></div>
   <div class="container">
     <div class="about-content">
       <div class="about-text reveal">
-        <span class="label label-purple">About Us</span>
-        <h2>Built in the <span class="grad-purple">Triangle.</span> Powered by <span class="grad-cyan">Our Own Tech.</span></h2>
+        <span class="label">About Us</span>
+        <h2>Built in the Triangle. Powered by <span class="hl">Our Own Tech.</span></h2>
         <p>Game Night Guild is a Hoeberlein Technologies experience — an interactive entertainment brand built from the ground up in the Triangle, North Carolina. Every event runs on proprietary software developed in-house by the same team that builds custom tech for local businesses.</p>
         <p>This isn't a franchise. It's not a quiz app on a laptop. It's a full-production game night experience designed to drive foot traffic, build community, and give people a reason to come back next week.</p>
         <p>We're actively booking venues across the Triangle region — from downtown Raleigh bars to neighborhood clubhouses across the Triangle. Let's build something your crowd won't stop talking about.</p>
@@ -269,13 +327,13 @@
       </div>
 
       <div class="about-visual reveal">
+        <svg class="record" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="98" fill="#8e2db8"/><circle cx="100" cy="100" r="36" fill="#451476"/><circle cx="100" cy="100" r="11" fill="#001534"/><path d="M27 92a74 74 0 0 1 32-53M46 94a55 55 0 0 1 24-40M173 108a74 74 0 0 1-32 53M154 106a55 55 0 0 1-24 40" fill="none" stroke="#451476" stroke-width="9" stroke-linecap="round"/></svg>
         <div class="about-card">
-          <div class="emoji-row">🎮 🧠 🏆</div>
           <h3>Game Shows Meet Pub Trivia</h3>
           <p>Fast-paced team rounds, audience interaction, live scoring, and enough competitive energy to turn strangers into rivals (the good kind).</p>
           <div class="powered-by">
             Powered by Hoeberlein Technologies LLC
-            <br><img src="images/ht-logo.png" alt="Hoeberlein Technologies">
+            <span class="ht-logo"><img src="images/ht-logo.png" alt="Hoeberlein Technologies" width="1536" height="1024" loading="lazy"></span>
           </div>
         </div>
       </div>
@@ -283,88 +341,32 @@
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials" id="testimonials">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="label label-gold">What People Are Saying</span>
-      <h2>Don't Just Take <span class="grad-gold">Our Word For It</span></h2>
-      <p>Real venues, real events, real reactions. Here's what hosts say after a Game Night Guild show.</p>
-    </div>
-
-    <div class="testimonial-grid">
-
-      <!-- Card 1 — Gillian / Amberly Master POA -->
-      <figure class="testimonial reveal rd1">
-        <div class="t-quote">&ldquo;</div>        <blockquote class="t-body">
-          Game Night Guild ran our game show event this past Saturday. Eric and the staff were punctual, friendly and efficient. They arrived with all the necessary equipment, including pens and paper for the contestants. The questions, the timing of the Q&amp;A, and the eight rounds were perfect for a multigenerational event. The staff was also great about explaining the game rules and process to individuals and teams. We will definitely have them back!!
-        </blockquote>
-        <figcaption class="t-author">
-          <div class="t-avatar" aria-hidden="true">G</div>
-          <div class="t-author-info">
-            <div class="t-name">Gillian</div>
-            <div class="t-role">Event Coordinator, Amberly Master Property Owners Association</div>
-          </div>
-        </figcaption>
-      </figure>
-
-      <!-- Card 2 — Brooke / Cary Pub -->
-      <figure class="testimonial reveal rd2">
-        <div class="t-quote">&ldquo;</div>        <blockquote class="t-body">
-          Eric is very professional. Always shows up &amp; always on time. Very creative &amp; smart &amp; very energetic. The regulars love him. Never the same &mdash; he always makes it a point to switch it up.
-        </blockquote>
-        <figcaption class="t-author">
-          <div class="t-avatar" aria-hidden="true">B</div>
-          <div class="t-author-info">
-            <div class="t-name">Brooke</div>
-            <div class="t-role">Bar Manager, Cary Pub</div>
-          </div>
-        </figcaption>
-      </figure>
-
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- CTA BANNER -->
-<section class="cta-banner">
-  <div class="container">
-    <div class="cta-card reveal">
-      <h2>Ready to Make Your Venue <span class="grad-gold">the Place to Be</span>?</h2>
-      <p>Whether it's a one-time event or a weekly recurring game night, we'll bring the show. Your crowd handles the rest.</p>
-      <div class="btn-row">
-        <a href="#contact" class="btn btn-gold btn-arrow">Book an Event</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
 <!-- CONTACT -->
 <section class="contact" id="contact">
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="container">
     <div class="contact-inner reveal">
-      <span class="label label-gold" style="justify-content:center">Book Your Event</span>
-      <h2>Let's Make It <span class="grad-purple">Happen</span></h2>
+      <span class="label">Book Your Event</span>
+      <h2>Let's Make It <span class="hl">Happen</span></h2>
       <p>Tell us about your venue, your crowd, and when you want to bring the energy. We'll handle the rest.</p>
-      <a href="mailto:Events@GameNightGuild.net" class="contact-card">✉ &nbsp;Events@GameNightGuild.net</a>
-      <a href="tel:+19194542668" class="contact-card">📞 &nbsp;(919) 454-2668</a>
+      <div class="contact-actions">
+        <a href="mailto:Events@GameNightGuild.net" class="btn btn-book contact-card">Events@GameNightGuild.net</a>
+        <a href="tel:+19194542668" class="btn btn-light contact-card">(919) 454-2668</a>
+      </div>
       <p class="contact-detail">Serving Raleigh, Durham &amp; the Triangle Region</p>
     </div>
   </div>
+  <div class="crowd" aria-hidden="true"></div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="images/gng-logo.png" alt="Game Night Guild">
+        <img src="images/gng-logo.png" alt="" width="850" height="833" loading="lazy">
         Game Night Guild
       </div>
       <div>

@@ -10,7 +10,7 @@
   const tog=document.querySelector('.nav-toggle'),links=document.querySelector('.nav-links');
   if(tog&&links){
     // Everything the open menu covers is made inert so focus can't land behind it
-    const covered=[...document.body.children].filter(el=>el!==nav&&el.tagName!=='SCRIPT').concat(document.querySelector('.nav-logo'));
+    const covered=[...document.body.children].filter(el=>el!==nav&&el.tagName!=='SCRIPT').concat(...document.querySelectorAll('.nav-logo,.nav-book'));
     const isOpen=()=>links.classList.contains('open');
     const setMenu=open=>{
       const hadFocus=links.contains(document.activeElement);
@@ -25,7 +25,7 @@
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(isOpen())setMenu(false)}));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){setMenu(false);tog.focus({preventScroll:true})}});
     // Release the scroll lock if the window grows to the full nav while the menu is open
-    window.matchMedia('(min-width: 1280px)').addEventListener('change',e=>{if(e.matches&&isOpen())setMenu(false)});
+    window.matchMedia('(min-width: 1120px)').addEventListener('change',e=>{if(e.matches&&isOpen())setMenu(false)});
   }
 
   // Scroll reveals: content is only hidden once this is running
