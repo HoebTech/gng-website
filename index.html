@@ -9,6 +9,7 @@
         person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
     })
 </script>
+<script>document.documentElement.classList.add('js')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Game Night Guild — Interactive Trivia & Game Night Events</title>
@@ -28,8 +29,8 @@
       <img src="images/gng-logo.png" alt="Game Night Guild">
       <span>Game Night Guild</span>
     </a>
-    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
-    <div class="nav-links">
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
       <a href="#how">How It Works</a>
       <a href="#venues">Who We Serve</a>
       <a href="https://games.gamenightguild.net/" target="_blank">Our Games</a>
@@ -387,6 +388,8 @@
 </footer>
 
 <script src="js/main.js"></script>
+<!-- If main.js failed to load or run, fall back to the no-JS layout -->
+<script>if(!window.gngReady)document.documentElement.classList.remove('js','reveal-on')</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fd246a2e6dcd47619016b3fa00909d48"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
