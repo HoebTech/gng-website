@@ -16,13 +16,17 @@
       behind.forEach(el=>{el.inert=open});
       if(!open&&hadFocus)burger.focus({preventScroll:true});
     };
+    // Dismiss a stale drawer on fold or rotation, but ignore toolbar height changes.
+    let menuWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== menuWidth && menu.classList.contains('open')) setMenu(false);
+      menuWidth = window.innerWidth;
+    });
     burger.addEventListener('click',()=>setMenu(!isOpen()));
     // Capture phase: the page must be live again before the link handler below moves focus into it
     header.addEventListener('click',e=>{if(isOpen()&&e.target.closest('a'))setMenu(false)},true);
     document.addEventListener('click',e=>{if(isOpen()&&!header.contains(e.target))setMenu(false)});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){setMenu(false);burger.focus({preventScroll:true})}});
-    // Release the scroll lock if the window grows to the full nav while the menu is open
-    window.matchMedia('(min-width: 1080.02px)').addEventListener('change',e=>{if(e.matches&&isOpen())setMenu(false)});
   }
 
   // In-page links: scroll below the sticky header and move keyboard focus to the section
