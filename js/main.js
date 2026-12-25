@@ -22,6 +22,9 @@
       if (window.innerWidth !== menuWidth && menu.classList.contains('open')) setMenu(false);
       menuWidth = window.innerWidth;
     });
+    // Folding can change posture without changing the width, and so hide an open drawer.
+    ['horizontal', 'vertical'].forEach(axis => window.matchMedia(`(${axis}-viewport-segments: 2)`)
+      .addEventListener('change', () => { if (isOpen()) setMenu(false) }));
     burger.addEventListener('click',()=>setMenu(!isOpen()));
     // Capture phase: the page must be live again before the link handler below moves focus into it
     header.addEventListener('click',e=>{if(isOpen()&&e.target.closest('a'))setMenu(false)},true);
