@@ -2,6 +2,35 @@
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const header=document.querySelector('.hdr');
 
+  // Foldables: flag flat screens for the stylesheet, and keep keyboard focus off a tabletop hinge
+  const tabletop=window.matchMedia('(vertical-viewport-segments: 2)');
+  const book=window.matchMedia('(horizontal-viewport-segments: 2)');
+  const clearHinge=()=>{
+    const el=document.activeElement;
+    // Sections focused by an in-page link are positioned by that handler
+    if(!tabletop.matches||!el||header.contains(el)||el.getAttribute('tabindex')==='-1'||!el.matches(':focus-visible'))return;
+    const css=getComputedStyle(document.documentElement);
+    const top=parseFloat(css.getPropertyValue('--fold-top')),end=parseFloat(css.getPropertyValue('--fold-end'));
+    const r=el.getBoundingClientRect(),gap=8;
+    if(!top||!end||r.bottom<=top-gap/2||r.top>=end+gap/2)return;
+    // Scroll distances that would put the control just above or just below the hinge
+    const up=r.bottom-(top-gap),down=r.top-(end+gap);
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const moves=[];
+    if(window.scrollY+up<=max&&r.top-up>=header.offsetHeight)moves.push(up);
+    if(window.scrollY+down>=0&&r.bottom-down<=window.innerHeight)moves.push(down);
+    if(moves.length)window.scrollBy({top:moves.sort((a,b)=>Math.abs(a)-Math.abs(b))[0],behavior:'instant'});
+  };
+  // One frame later, after the browser has done its own scroll to the focused control
+  const onFocus=()=>window.requestAnimationFrame(clearHinge);
+  document.addEventListener('focusin',onFocus);
+  const onPosture=()=>{
+    document.documentElement.toggleAttribute('data-flat',!tabletop.matches&&!book.matches);
+    onFocus();
+  };
+  onPosture();
+  [tabletop,book].forEach(q=>q.addEventListener('change',onPosture));
+
   // Mobile / tablet menu
   const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
   if(burger&&menu){

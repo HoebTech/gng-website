@@ -392,6 +392,31 @@ h1,h2,h3,.tile-cta p,.feat p{hyphens:manual}
   h2,h2.long{font-size:clamp(32px,min(10.5vh,6vw),40px)}
 }
 
+/* Small phones a little too short for both hero buttons: trim the space above them */
+@media(min-width:320px) and (max-width:379px) and (min-height:600px) and (max-height:700px){
+  .hero-grid{padding-top:28px}
+  .hero-text{gap:16px}
+}
+
+/* Flat tablets and small windows 501-620px tall: the same arrangement as short
+   landscape. main.js sets data-flat, so hinged screens keep their own layouts. */
+@media(min-width:761px) and (max-width:1080px) and (min-height:501px) and (max-height:620px){
+  :where([data-flat]){--hdr:67px}
+  :where([data-flat]) .hdr-in{height:64px}
+  :where([data-flat]) .brand img{width:48px}
+  :where([data-flat]) .hero-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;padding-top:12px;padding-bottom:132px;align-items:start}
+  :where([data-flat]) .hero .crowd{height:132px;background-size:900px auto}
+  :where([data-flat]) .hero-text{gap:12px}
+  :where([data-flat]) .l1{font-size:min(6vw,11.5vh)}
+  :where([data-flat]) .l2{font-size:min(7.6vw,15vh)}
+  :where([data-flat]) .l2 span{display:inline}
+  :where([data-flat]) .hero .ctas{flex-direction:row;flex-wrap:nowrap;align-self:stretch;width:auto;gap:14px}
+  :where([data-flat]) .hero .buzz{flex:1 1 0;width:auto;padding:8px 10px;font-size:min(24px,2.75vw)}
+  :where([data-flat]) .lead{order:1}
+  :where([data-flat]) .sign{max-width:min(100%,64vh)}
+  :where([data-flat]) h2,:where([data-flat]) h2.long{font-size:clamp(32px,min(10.5vh,6vw),40px)}
+}
+
 /* ---------- Book posture: a vertical hinge between two panes ----------
    Every two-column layout splits on the hinge, so titles and buttons stay in one pane. */
 @media(horizontal-viewport-segments:2) and (min-width:600px){
@@ -530,7 +555,7 @@ h1,h2,h3,.tile-cta p,.feat p{hyphens:manual}
 }
 /* Short tabletop panes: compact headings so each still fits above the hinge,
    the hero buttons in the lower pane, and the sign further down the page */
-@media(vertical-viewport-segments:2) and (max-height:599px){
+@media(vertical-viewport-segments:2) and (max-height:679px){
   /* Slimmer header and ticker leave the top pane for the heading */
   /* --air: extra space under the header, only when the pane can spare it */
   :root{--hdr:67px;--air:clamp(0px,(100vh - 420px) / 12,14px)}
@@ -563,7 +588,7 @@ h1,h2,h3,.tile-cta p,.feat p{hyphens:manual}
 
   .js .menu.open{flex-flow:row wrap;column-gap:22px}
 }
-@media(vertical-viewport-segments:2) and (min-width:600px) and (max-height:599px){
+@media(vertical-viewport-segments:2) and (min-width:600px) and (max-height:679px){
   .hero .ctas{flex-direction:row;flex-wrap:nowrap;align-self:stretch;width:auto}
   .hero .buzz{flex:0 1 340px}
   .finale .ctas{flex-direction:row;align-self:center}
