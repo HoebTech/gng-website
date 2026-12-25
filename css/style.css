@@ -316,3 +316,40 @@ section[tabindex="-1"]:focus,main[tabindex="-1"]:focus{outline:none;box-shadow:n
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+
+/* Cover displays, unfolded screens and narrow multitasking windows */
+
+.buzz{max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere}
+h1,h2,h3,.tile-cta p,.feat p{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:379px){
+  .hdr-cta{gap:4px}
+  .mini{padding-inline:6px;font-size:clamp(11px,3.7vw,14px)}
+  .podium-body,.tile-cta{padding-inline:14px}
+  .tile h3{font-size:clamp(21px,7vw,27px)}
+  .feat{min-width:0}
+}
+@media(min-width:620px) and (max-width:760px){
+  .hero-grid{grid-template-columns:1.15fr 1fr;padding-block:40px 114px;gap:20px}
+  .l1{font-size:7vw}
+  .l2{font-size:11vw}
+  .tiles,.promos .split{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile,.tile-cta{padding:18px;display:flex}
+  .tile h3{font-size:27px}
+  h2,h2.long{font-size:9vw}
+}
+@media(min-width:761px) and (max-width:960px){
+  .wrap{padding-inline:24px}
+  .podium-body{padding:20px 12px;margin-inline:4px}
+  .split,.split.head,.cues{gap:24px}
+  .buzz{padding-inline:14px}
+}
+@media(max-width:319px){
+  .hdr-cta .outline{display:none}
+}
+@media(horizontal-viewport-segments:2) and (min-width:620px){
+  .hero-grid,.tiles,.promos .split{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:calc(32px + env(viewport-segment-left 1 0, 50vw) - env(viewport-segment-right 0 0, 50vw));
+  }
+}
