@@ -380,7 +380,7 @@ h1,h2,h3,.tile-cta p,.feat p{hyphens:manual}
   .hdr-in{height:64px}
   .brand img{width:48px}
   .hero-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;padding-top:12px;padding-bottom:132px;align-items:start}
-  .hero .crowd{height:132px;background-size:900px auto}
+  .hero .crowd{height:132px;background-size:max(100vw,900px) auto}
   .hero-text{gap:12px}
   .l1{font-size:min(6vw,11.5vh)}
   .l2{font-size:min(7.6vw,15vh)}
@@ -405,7 +405,7 @@ h1,h2,h3,.tile-cta p,.feat p{hyphens:manual}
   :where([data-flat]) .hdr-in{height:64px}
   :where([data-flat]) .brand img{width:48px}
   :where([data-flat]) .hero-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;padding-top:12px;padding-bottom:132px;align-items:start}
-  :where([data-flat]) .hero .crowd{height:132px;background-size:900px auto}
+  :where([data-flat]) .hero .crowd{height:132px;background-size:max(100vw,900px) auto}
   :where([data-flat]) .hero-text{gap:12px}
   :where([data-flat]) .l1{font-size:min(6vw,11.5vh)}
   :where([data-flat]) .l2{font-size:min(7.6vw,15vh)}
